@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -12,7 +12,7 @@ class TestEntryPointDiscovery:
         from ai.providers import list_available_providers
 
         names = list_available_providers()
-        for required in ("gemini", "openai", "claude", "openrouter", "requesty", "ollama", "openai_compatible"):
+        for required in ("gemini", "openai", "claude", "openrouter", "requesty", "atlascloud", "ollama", "openai_compatible"):
             assert required in names, f"missing {required}"
 
     def test_unknown_provider_rejected(self) -> None:
@@ -104,3 +104,39 @@ class TestOpenAICompatible:
             assert p.get_model_name() == "local-model"
         except ImportError:
             pytest.skip("langchain-openai not installed")
+
+
+class TestAtlasCloudProvider:
+    def test_fixed_endpoint_default_model_and_no_config_mutation(self, base_config) -> None:
+        import logging
+
+        from ai.providers.atlascloud_provider import AtlasCloudProvider
+
+        cfg = dict(base_config)
+        cfg["ai"] = {"provider": "atlascloud", "atlascloud": {"api_key": "test-key"}}
+
+        with patch("ai.providers.openai_compatible_provider.ChatOpenAI"):
+            provider = AtlasCloudProvider(cfg, logging.getLogger("test"))
+
+        assert provider.base_url == "https://api.atlascloud.ai/v1"
+        assert provider.get_model_name() == "openai/gpt-5.6-luna"
+        assert provider._retry_attempts == 1
+        assert "openai_compatible" not in cfg["ai"]
+
+    @pytest.mark.asyncio
+    async def test_generation_timeout_is_not_retried(self, base_config) -> None:
+        import logging
+
+        from ai.providers.atlascloud_provider import AtlasCloudProvider
+
+        cfg = dict(base_config)
+        cfg["ai"] = {"provider": "atlascloud", "atlascloud": {"api_key": "test-key"}}
+
+        with patch("ai.providers.openai_compatible_provider.ChatOpenAI"):
+            provider = AtlasCloudProvider(cfg, logging.getLogger("test"))
+        provider.backend.ainvoke = AsyncMock(side_effect=TimeoutError("timed out"))
+
+        with pytest.raises(TimeoutError, match="timed out"):
+            await provider.generate_with_usage("hello", "be concise")
+
+        provider.backend.ainvoke.assert_awaited_once()

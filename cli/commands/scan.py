@@ -31,7 +31,7 @@ def scan_command(
     provider: str = typer.Option(
         None,
         "--provider",
-        help="Override AI provider (gemini, openai, claude, openrouter, requesty)"
+        help="Override AI provider (gemini, openai, claude, openrouter, requesty, atlascloud)"
     )
 ):
     """
@@ -46,7 +46,7 @@ def scan_command(
 
     # Override provider if provided
     if provider:
-        valid_providers = ["gemini", "openai", "claude", "openrouter", "requesty"]
+        valid_providers = ["gemini", "openai", "claude", "openrouter", "requesty", "atlascloud"]
         if provider not in valid_providers:
             console.print(f"[bold red]Error:[/bold red] Invalid provider '{provider}'. Must be one of: {', '.join(valid_providers)}")
             raise typer.Exit(1)

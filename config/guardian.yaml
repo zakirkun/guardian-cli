@@ -3,7 +3,7 @@
 
 # AI Configuration
 ai:
-  # Active Provider: gemini, openai, claude, openrouter, requesty, litellm
+  # Active Provider: gemini, openai, claude, openrouter, requesty, atlascloud, litellm
   provider: openai
   
   # Gemini Configuration
@@ -30,6 +30,11 @@ ai:
   requesty:
     model: openai/gpt-4o-mini
     api_key: null  # Or set REQUESTY_API_KEY environment variable
+
+  # Atlas Cloud Configuration (OpenAI-compatible)
+  atlascloud:
+    model: openai/gpt-5.6-luna
+    api_key: null  # Or set ATLASCLOUD_API_KEY environment variable
 
   # LiteLLM Configuration (100+ providers via unified interface)
   litellm:
