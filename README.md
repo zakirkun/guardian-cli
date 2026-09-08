@@ -196,7 +196,7 @@ Guardian supports multiple AI providers. Configure your preferred provider in `c
 ```yaml
 # config/guardian.yaml
 ai:
-  # Choose your provider: openai, claude, gemini, openrouter, or requesty
+  # Choose your provider: openai, claude, gemini, openrouter, requesty, or atlascloud
   provider: openai
   
   # OpenAI Configuration (recommended)
@@ -223,6 +223,11 @@ ai:
   requesty:
     model: openai/gpt-4o-mini
     api_key: null  # Or set REQUESTY_API_KEY env var
+
+  # Atlas Cloud Configuration (OpenAI-compatible)
+  atlascloud:
+    model: openai/gpt-5.6-luna
+    api_key: null  # Or set ATLASCLOUD_API_KEY env var
 ```
 
 **Or use environment variables:**
@@ -234,6 +239,7 @@ export ANTHROPIC_API_KEY="sk-ant-your-key-here"
 export GOOGLE_API_KEY="your-gemini-key"
 export OPENROUTER_API_KEY="your-router-key"
 export REQUESTY_API_KEY="your-requesty-key"
+export ATLASCLOUD_API_KEY="your-atlascloud-key"
 
 # Windows PowerShell
 $env:OPENAI_API_KEY="sk-your-key-here"
@@ -681,7 +687,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 ## 📊 Roadmap
 
 **Shipped in v4.0.0:**
-- [x] Multi-provider AI (OpenAI, Claude, Gemini, OpenRouter, Requesty, Ollama, OpenAI-compatible)
+- [x] Multi-provider AI (OpenAI, Claude, Gemini, OpenRouter, Requesty, Atlas Cloud, Ollama, OpenAI-compatible)
 - [x] Plugin entry-point contract for providers AND tools
 - [x] RAG knowledge base (CVE/CWE/MITRE)
 - [x] Multi-agent debate triage (red/blue/judge)

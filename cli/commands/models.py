@@ -53,6 +53,11 @@ def list_models_command():
     table.add_row("openai/gpt-4o", "Requesty", "GPT-4o via Requesty")
     table.add_row("anthropic/claude-3.5-sonnet", "Requesty", "Claude via Requesty")
 
+    # Atlas Cloud Models
+    table.add_section()
+    table.add_row("ATLAS CLOUD MODELS", "", "", style="bold green")
+    table.add_row("openai/gpt-5.6-luna", "Atlas Cloud", "OpenAI-compatible chat")
+
     console.print(table)
     console.print("\n[dim]Set provider in config/guardian.yaml or use environment variables:[/dim]")
-    console.print("[dim]  GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, REQUESTY_API_KEY[/dim]")
+    console.print("[dim]  GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, REQUESTY_API_KEY, ATLASCLOUD_API_KEY[/dim]")
