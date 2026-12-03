@@ -3,7 +3,7 @@
 
 # AI Configuration
 ai:
-  # Active Provider: gemini, openai, claude, openrouter, requesty, litellm
+  # Active Provider: gemini, openai, claude, openrouter, requesty, morse, litellm
   provider: openai
   
   # Gemini Configuration
@@ -30,6 +30,11 @@ ai:
   requesty:
     model: openai/gpt-4o-mini
     api_key: null  # Or set REQUESTY_API_KEY environment variable
+
+  # Morse Configuration
+  morse:
+    model: deepseek-ai/deepseek-v4.1-flash-uncensored
+    api_key: null  # Or set MORSE_API_KEY environment variable
 
   # LiteLLM Configuration (100+ providers via unified interface)
   litellm:
@@ -66,6 +71,10 @@ ai:
     openai/gpt-4o:               { prompt: 5.00, completion: 15.00 }
     # Requesty (provider/model naming, OpenAI-compatible)
     openai/gpt-4o-mini:          { prompt: 0.15, completion: 0.60  }
+    # Morse (lab/model naming, OpenAI-compatible)
+    deepseek-ai/deepseek-v4.1-flash-uncensored: { prompt: 0.50, completion: 1.50 }
+    z-ai/glm-5.3-uncensored:                    { prompt: 1.75, completion: 5.00 }
+    moonshotai/kimi-k3.1-pro-uncensored:        { prompt: 5.00, completion: 18.75 }
 
 
 # Penetration Testing Settings
