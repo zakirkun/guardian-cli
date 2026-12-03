@@ -53,6 +53,13 @@ def list_models_command():
     table.add_row("openai/gpt-4o", "Requesty", "GPT-4o via Requesty")
     table.add_row("anthropic/claude-3.5-sonnet", "Requesty", "Claude via Requesty")
 
+    # Morse Models
+    table.add_section()
+    table.add_row("MORSE MODELS", "", "", style="bold green")
+    table.add_row("deepseek-ai/deepseek-v4.1-flash-uncensored", "Morse", "DeepSeek V4.1 Flash Uncensored via Morse")
+    table.add_row("z-ai/glm-5.3-uncensored", "Morse", "GLM 5.3 Uncensored via Morse")
+    table.add_row("moonshotai/kimi-k3.1-pro-uncensored", "Morse", "Kimi K3.1 Pro Uncensored via Morse")
+
     console.print(table)
     console.print("\n[dim]Set provider in config/guardian.yaml or use environment variables:[/dim]")
-    console.print("[dim]  GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, REQUESTY_API_KEY[/dim]")
+    console.print("[dim]  GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OPENROUTER_API_KEY, REQUESTY_API_KEY, MORSE_API_KEY[/dim]")
